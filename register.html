@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <!-- Add Firebase products that you want to use -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC0CUyQqKbIr37bx7zqg5P6YSsAIbHMQ4k",
+            authDomain: "qmsapplication-783c9.firebaseapp.com",
+            projectId: "qmsapplication-783c9",
+            storageBucket: "qmsapplication-783c9.appspot.com",
+            messagingSenderId: "1074397019119",
+            appId: "1:1074397019119:web:280f993e1208a61acc541a"
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+<body>
+    <div class="wrapper">
+        <form id="registerForm">
+            <h5>Register at Pretty's Beauty Bar</h5>
+            <div class="input-box">
+                <input type="text" id="name" placeholder="Name" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Email" required>
+                <i class='bx bxs-envelope'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+    <script>
+        // Handle the form submission
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+
+            // Register with Firebase Authentication
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Signed up
+                    var user = userCredential.user;
+                    alert('Successfully registered!');
+                    window.location.href = 'landingpage.html'; // Redirect to sign-in page
+                })
+                .catch((error) => {
+                    var errorCode = error.code;
+                    var errorMessage = error.message;
+                    alert('Error: ' + errorMessage);
+                });
+        });
+    </script>
+</body>
+</html>
+

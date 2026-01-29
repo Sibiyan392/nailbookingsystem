@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Tech Register Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB8siWhYHwrX5gS3-jWqPdYXG2YHG4Gar0",
+            authDomain: "myqms-16582.firebaseapp.com",
+            projectId: "myqms-16582",
+            storageBucket: "myqms-16582.appspot.com",
+            messagingSenderId: "551476373228",
+            appId: "1:551476373228:web:78eb3e169e56b9dec7e7c9",
+            measurementId: "G-WZ1Z7GTVKY"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var token = document.getElementById('token').value;
+
+            var specialToken = "NAILTECH123"; // replace with your actual special token
+
+            if (token === specialToken) {
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then((userCredential) => {
+                        var user = userCredential.user;
+
+                        // Add user role to Firestore
+                        setDoc(doc(db, "users", user.uid), {
+                            name: name,
+                            email: email,
+                            role: 'nailtech'
+                        })
+                        .then(() => {
+                            alert('Successfully registered as Nail Tech!');
+                            window.location.href = 'nailtech-login.html'; // Redirect to nail tech login page
+                        })
+                        .catch((error) => {
+                            console.error('Error writing document: ', error);
+                            alert('Error: ' + error.message);
+                        });
+                    })
+                    .catch((error) => {
+                        var errorCode = error.code;
+                        var errorMessage = error.message;
+                        alert('Error: ' + errorMessage);
+                    });
+            } else {
+                alert('Invalid special token.');
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="wrapper">
+        <form id="registerForm">
+            <h5>Nail Tech Registration</h5>
+            <div class="input-box">
+                <input type="text" id="name" placeholder="Name" required>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Email" required>
+                <i class='bx bxs-envelope'></i>
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" placeholder="Password" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <div class="input-box">
+                <input type="text" id="token" placeholder="Special Token" required>
+                <i class='bx bxs-key'></i>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Tech Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nailtech.css">
+</head>
+<body>
+    <div class="dashboard-container">
+
+        <div id="appointments-container"></div>
+
+
+
+        <h1>Nail Tech Dashboard</h1>
+        <div class="form-group">
+            <label for="tech-date">Select Date:</label>
+            <input type="date" id="tech-date" name="tech-date">
+        </div>
+        <div id="tech-times" class="times-list">
+            <!-- Time slots will be populated by JavaScript -->
+        </div>
+        <button id="save-times">Save Available Times</button>
+
+        <h2>Upcoming Appointments</h2>
+        <div id="upcoming-appointments">
+            <!-- Upcoming appointments will be displayed here -->
+        </div>
+    </div>
+    <script src="nailtech.js"></script>
+</body>
+</html>
+
+
+
+

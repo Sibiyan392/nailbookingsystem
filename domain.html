@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <button id="add-service-button">Add New Service</button>
+        
+        <div id="add-service-form" style="display: none;">
+            <h2>Add New Service</h2>
+            <input type="text" id="service-name" placeholder="Service Name">
+            <input type="text" id="service-price" placeholder="Service Price">
+            <input type="file" id="service-image" accept="image/*">
+            <button id="submit-service">Submit</button>
+        </div>
+
+        <h2>Existing Services</h2>
+        <ul id="services-list">
+            <!-- Existing services will be listed here -->
+        </ul>
+    </div>
+
+    <!-- Firebase App and Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage.js"></script>
+
+    <!-- Your Firebase configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Your JavaScript -->
+    <script src="admin-scripts.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
